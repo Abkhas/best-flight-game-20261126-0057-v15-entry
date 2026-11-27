@@ -1,0 +1,310 @@
+{
+  "title": "NIGHT MEDEVAC — v15 rebuild",
+  "score": 18000,
+  "rescued": 1,
+  "stars": 4,
+  "flight_s": 79,
+  "flight_clock": "01:19",
+  "fuel_pct": 29.8,
+  "airframe_pct": 82,
+  "rotor_pct": 100,
+  "winch_m": 10.5,
+  "flood_remaining_s": 221,
+  "flood_clock": "03:41",
+  "water_m": 7.9,
+  "ferry_goes_under_in_s": 72,
+  "ferry_goes_under_clock": "01:12",
+  "hover": {
+    "pad_offset_m": 0.8,
+    "height_m": 12,
+    "speed_kt": 2.3,
+    "cable_m": 10.5,
+    "clean": true
+  },
+  "landing": {
+    "grade": "A",
+    "on_rails": 8,
+    "glidepath_deg": 3,
+    "flare_ft": 6,
+    "zone_m": 2,
+    "descent_fpm": 232
+  },
+  "sites": [
+    {
+      "id": "riverside",
+      "name": "RIVERSIDE TOWER",
+      "job": "MOTHER + CHILD",
+      "status": "done",
+      "found": true,
+      "aboard": true,
+      "delivered": true,
+      "clean_hover": true,
+      "stars": 3
+    },
+    {
+      "id": "market",
+      "name": "MARKET HALL",
+      "job": "CREW",
+      "status": "now",
+      "found": true,
+      "aboard": true,
+      "delivered": false,
+      "clean_hover": true,
+      "stars": 0
+    },
+    {
+      "id": "ferry",
+      "name": "FERRY TERMINAL",
+      "job": "FAMILY",
+      "status": "queued",
+      "found": false,
+      "aboard": false,
+      "delivered": false,
+      "clean_hover": false,
+      "stars": 0
+    },
+    {
+      "id": "school",
+      "name": "SCHOOL GYM",
+      "job": "PATIENTS",
+      "status": "queued",
+      "found": false,
+      "aboard": false,
+      "delivered": false,
+      "clean_hover": false,
+      "stars": 0
+    },
+    {
+      "id": "crane",
+      "name": "CRANE",
+      "job": "WORKER",
+      "status": "queued",
+      "found": false,
+      "aboard": false,
+      "delivered": false,
+      "clean_hover": false,
+      "stars": 0
+    }
+  ],
+  "refit": "WIDE SEARCHLIGHT",
+  "decision": {
+    "active": true,
+    "kind": "bingo",
+    "countdownS": 4.7666666666666675,
+    "answered": null
+  },
+  "damage": {
+    "driftLeft": true,
+    "event": "ROTOR WASH — HARD GUST OFF THE REFINERY STACK"
+  },
+  "recorder": [
+    {
+      "t": 22.08333333333336,
+      "kind": "score",
+      "text": "+1,000 FIND — MOTHER + CHILD SPOTTED ON RIVERSIDE TOWER — SCORE 1,000"
+    },
+    {
+      "t": 22.08333333333336,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “Contact — MOTHER + CHILD on RIVERSIDE TOWER, in your cone. Hover steady and winch.”"
+    },
+    {
+      "t": 22.08333333333336,
+      "kind": "note",
+      "text": "SWEEP — RIVERSIDE TOWER — PATIENT FOUND INSIDE THE SEARCHLIGHT CONE"
+    },
+    {
+      "t": 26.083333333333133,
+      "kind": "score",
+      "text": "+1,000 CLEAN HOVER — PAD OFFSET 2.7 M · CABLE 10.5 M — SCORE 2,000"
+    },
+    {
+      "t": 26.083333333333133,
+      "kind": "star",
+      "text": "STAR +1 CLEAN HOVER — STARS 1/15"
+    },
+    {
+      "t": 26.083333333333133,
+      "kind": "note",
+      "text": "HOVER CHECK PASSED — PAD OFFSET 2.7 M · HEIGHT 12.0 M · SPEED 1.5 KT < 6 KT"
+    },
+    {
+      "t": 27.61666666666638,
+      "kind": "score",
+      "text": "+4,000 PATIENT ABOARD — MOTHER + CHILD ON THE HOOK — SCORE 6,000"
+    },
+    {
+      "t": 27.61666666666638,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “MOTHER + CHILD aboard, Seven. Take them to St Mary’s — and land it clean.”"
+    },
+    {
+      "t": 27.61666666666638,
+      "kind": "note",
+      "text": "WINCH — CABLE 10.5 M — MOTHER + CHILD ABOARD"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "score",
+      "text": "+5,000 DELIVER — MOTHER + CHILD AT ST MARY’S — SCORE 11,000"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "score",
+      "text": "+1,000 GRADE A LANDING — ON RAILS x8 — SCORE 12,000"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "star",
+      "text": "STAR +1 RESCUE DELIVERED — STARS 2/15"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "star",
+      "text": "STAR +1 DELIVERED WITH THE FLOOD CLOCK ABOVE 60 S — STARS 3/15"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “GRADE A — HOSPITAL LANDING — ON RAILS x8. MOTHER + CHILD safe. Beautiful flying, Seven.”"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "note",
+      "text": "GRADED LANDING — GRADE A · HOSPITAL LANDING · ON RAILS x8 · GLIDEPATH 3.0° · FLARE 6 FT · ZONE +2 M"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "note",
+      "text": "NEXT — MARKET HALL — CREW"
+    },
+    {
+      "t": 51.29999999999837,
+      "kind": "note",
+      "text": "REFIT — PICK 1 OF 3 — WIDE SEARCHLIGHT CHOSEN (+500 PER DELIVER)"
+    },
+    {
+      "t": 51.316666666665036,
+      "kind": "incident",
+      "text": "ROTOR WASH — AIRFRAME 100% → 82% — HARD GUST OFF THE REFINERY STACK AT T+51 S"
+    },
+    {
+      "t": 51.316666666665036,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “HOLD RIGHT CYCLIC — SHE DRIFTS LEFT IN THE WASH”"
+    },
+    {
+      "t": 51.316666666665036,
+      "kind": "note",
+      "text": "DAMAGE AS HANDLING — AIRFRAME 82% — HELICOPTER DRIFTS LEFT, PILOT HOLDS RIGHT CYCLIC"
+    },
+    {
+      "t": 73.71666666666377,
+      "kind": "score",
+      "text": "+1,000 FIND — CREW SPOTTED ON MARKET HALL — SCORE 13,000"
+    },
+    {
+      "t": 73.71666666666377,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “Contact — CREW on MARKET HALL, in your cone. Hover steady and winch.”"
+    },
+    {
+      "t": 73.71666666666377,
+      "kind": "note",
+      "text": "SWEEP — MARKET HALL — PATIENT FOUND INSIDE THE SEARCHLIGHT CONE"
+    },
+    {
+      "t": 73.73333333333044,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “Water is at the terminal steps. Climb clear and lose the pad, or winch now in the wash. Your call, Seven.”"
+    },
+    {
+      "t": 77.69999999999688,
+      "kind": "score",
+      "text": "+1,000 CLEAN HOVER — PAD OFFSET 2.7 M · CABLE 10.5 M — SCORE 14,000"
+    },
+    {
+      "t": 77.69999999999688,
+      "kind": "star",
+      "text": "STAR +1 CLEAN HOVER — STARS 4/15"
+    },
+    {
+      "t": 77.69999999999688,
+      "kind": "note",
+      "text": "HOVER CHECK PASSED — PAD OFFSET 2.7 M · HEIGHT 12.0 M · SPEED 1.4 KT < 6 KT"
+    },
+    {
+      "t": 79.01666666666347,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “MEDEVAC 7, fuel 30 percent. BINGO is St Mary’s. Divert and lose the window, or press on and risk the ditch. Decide in five.”"
+    },
+    {
+      "t": 79.01666666666347,
+      "kind": "note",
+      "text": "BINGO DECISION — FUEL 30% — DIVERT TO ST MARY’S (+0 PTS) / PRESS ON (RISK THE DITCH −5000 IF DOWN)"
+    },
+    {
+      "t": 79.23333333333012,
+      "kind": "score",
+      "text": "+4,000 PATIENT ABOARD — CREW ON THE HOOK — SCORE 18,000"
+    },
+    {
+      "t": 79.23333333333012,
+      "kind": "radio",
+      "text": "FLOOD CONTROL · MARA: “CREW aboard, Seven. Take them to St Mary’s — and land it clean.”"
+    },
+    {
+      "t": 79.23333333333012,
+      "kind": "note",
+      "text": "WINCH — CABLE 10.5 M — CREW ABOARD"
+    }
+  ],
+  "incidents": [
+    {
+      "t": 51.316666666665036,
+      "text": "ROTOR WASH — AIRFRAME 100% → 82% — HARD GUST OFF THE REFINERY STACK AT T+51 S"
+    }
+  ],
+  "radio": [
+    {
+      "t": 22.08333333333336,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "Contact — MOTHER + CHILD on RIVERSIDE TOWER, in your cone. Hover steady and winch."
+    },
+    {
+      "t": 27.61666666666638,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "MOTHER + CHILD aboard, Seven. Take them to St Mary’s — and land it clean."
+    },
+    {
+      "t": 51.29999999999837,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "GRADE A — HOSPITAL LANDING — ON RAILS x8. MOTHER + CHILD safe. Beautiful flying, Seven."
+    },
+    {
+      "t": 51.316666666665036,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "HOLD RIGHT CYCLIC — SHE DRIFTS LEFT IN THE WASH"
+    },
+    {
+      "t": 73.71666666666377,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "Contact — CREW on MARKET HALL, in your cone. Hover steady and winch."
+    },
+    {
+      "t": 73.73333333333044,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "Water is at the terminal steps. Climb clear and lose the pad, or winch now in the wash. Your call, Seven."
+    },
+    {
+      "t": 79.01666666666347,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "MEDEVAC 7, fuel 30 percent. BINGO is St Mary’s. Divert and lose the window, or press on and risk the ditch. Decide in five."
+    },
+    {
+      "t": 79.23333333333012,
+      "who": "FLOOD CONTROL · MARA",
+      "text": "CREW aboard, Seven. Take them to St Mary’s — and land it clean."
+    }
+  ]
+}

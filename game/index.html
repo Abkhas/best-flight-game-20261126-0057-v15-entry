@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NIGHT MEDEVAC — Searchlight Rescue over a Flooded City</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #060a18; }
+  #game { position: fixed; inset: 0; }
+  #game canvas { display: block; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font-family: "Courier New", ui-monospace, Menlo, monospace; color: #ffd9a0; }
+  .panel { background: rgba(6, 12, 28, 0.74); border: 1px solid rgba(255, 179, 71, 0.55); border-radius: 4px; padding: 8px 12px; }
+  .amber { color: #ffb347; }
+  .white { color: #f4f0e6; }
+  .dim { color: #9fb0c8; }
+  .red { color: #ff6b5e; }
+
+  /* --- cover layout: exactly 5 elements + the gauge row --- */
+  #hud-clock { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); text-align: center; padding: 6px 18px; }
+  #hud-clock .big { font-size: 34px; font-weight: bold; letter-spacing: 2px; color: #ffb347; line-height: 1.1; }
+  #hud-clock .sub { font-size: 17px; color: #f4f0e6; letter-spacing: 1px; margin-top: 2px; }
+  #hud-checklist { position: absolute; top: 10px; left: 12px; font-size: 19px; line-height: 1.45; }
+  #hud-checklist .head { font-size: 21px; font-weight: bold; color: #ffb347; letter-spacing: 1px; }
+  #hud-damage { position: absolute; top: 10px; right: 12px; text-align: right; font-size: 19px; line-height: 1.45; }
+  #hud-damage .head { font-size: 21px; font-weight: bold; color: #ff6b5e; letter-spacing: 1px; }
+  #hud-decision { position: absolute; top: 44%; right: 12px; width: 330px; font-size: 19px; line-height: 1.4; text-align: left; }
+  #hud-decision .head { font-size: 21px; font-weight: bold; color: #ffb347; }
+  #hud-decision .opt { color: #f4f0e6; }
+  #hud-decision .cost { color: #ff6b5e; }
+  #hud-decision .auto { color: #9fb0c8; font-size: 16px; margin-top: 4px; }
+  #hud-banner { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); text-align: center; padding: 8px 26px; white-space: nowrap; }
+  #hud-banner .big { font-size: 44px; font-weight: bold; letter-spacing: 2px; color: #ffb347; line-height: 1.05; }
+  #hud-banner .sub { font-size: 18px; color: #f4f0e6; letter-spacing: 1px; margin-top: 2px; }
+  #hud-gauges { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 10px; }
+  #hud-gauges .g { min-width: 118px; text-align: center; padding: 6px 8px; }
+  #hud-gauges .g .k { font-size: 13px; color: #9fb0c8; letter-spacing: 1px; }
+  #hud-gauges .g .v { font-size: 22px; font-weight: bold; color: #f4f0e6; }
+  #hud-gauges .g .v.warn { color: #ff6b5e; }
+
+  /* --- radio ticker (cockpit only, small) --- */
+  #hud-radio { position: absolute; left: 12px; bottom: 92px; font-size: 16px; line-height: 1.4; max-width: 420px; }
+
+  /* --- full screens (title / board) --- */
+  .screen { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(4, 8, 20, 0.82); color: #ffd9a0; font-family: "Courier New", ui-monospace, Menlo, monospace; }
+  .screen.on { display: flex; }
+  .screen .card { width: 980px; max-width: 94vw; max-height: 92vh; overflow: auto; background: rgba(6, 12, 28, 0.92); border: 1px solid rgba(255, 179, 71, 0.6); border-radius: 6px; padding: 22px 28px; }
+  .screen h1 { font-size: 46px; letter-spacing: 4px; color: #ffb347; margin: 0 0 4px 0; }
+  .screen h2 { font-size: 24px; letter-spacing: 2px; color: #ffb347; margin: 18px 0 6px 0; }
+  .screen .sub { font-size: 19px; color: #f4f0e6; }
+  .screen table { width: 100%; border-collapse: collapse; font-size: 17px; color: #f4f0e6; }
+  .screen td, .screen th { border-bottom: 1px solid rgba(255, 179, 71, 0.25); padding: 5px 8px; text-align: left; }
+  .screen th { color: #9fb0c8; font-size: 14px; letter-spacing: 1px; }
+  .screen .log { font-size: 16px; line-height: 1.5; color: #f4f0e6; white-space: pre-wrap; }
+  .screen .keys { font-size: 16px; color: #9fb0c8; line-height: 1.6; }
+  .hidden { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <div id="hud-clock" class="panel"><div class="big">FLOOD RISES IN 03:41</div><div class="sub">FERRY TERMINAL GOES UNDER IN 01:12</div></div>
+  <div id="hud-checklist" class="panel"><div class="head">RESCUE 2 OF 5</div><div>&#10003; RIVERSIDE TOWER &mdash; MOTHER + CHILD</div><div>&#9679; MARKET HALL &mdash; CREW (NOW)</div><div>&#9675; FERRY TERMINAL &mdash; FAMILY (NEXT)</div><div>&#9675; SCHOOL GYM &mdash; PATIENTS</div><div>&#9675; CRANE &mdash; WORKER</div></div>
+  <div id="hud-damage" class="panel"><div class="head">AIRFRAME 82% &mdash; HARD LANDING</div><div>ROTOR WASH &mdash; DRIFTS LEFT</div><div>WINCH 10.5 M / 30 M</div></div>
+  <div id="hud-decision" class="panel"><div class="head">FUEL LOW 30%</div><div class="opt">1 DIVERT TO ST MARY&rsquo;S <span class="cost">&middot; LOSE THE WINDOW (+0 PTS)</span></div><div class="opt">2 PRESS ON <span class="cost">&middot; RISK THE DITCH (&minus;5000 IF DOWN)</span></div><div class="auto">AUTO &middot; DECIDE IN 5 S</div></div>
+  <div id="hud-banner" class="panel"><div class="big">CLEAN HOVER &middot; PAD OFFSET 0.8 M &middot; CABLE 10.5 M</div><div class="sub">HOVER CHECK PASSED &middot; WINCH CLEAR &middot; MARA: &ldquo;HOLD RIGHT CYCLIC &mdash; SHE DRIFTS LEFT IN THE WASH&rdquo;</div></div>
+  <div id="hud-gauges">
+    <div class="g panel"><div class="k">AIRSPEED</div><div class="v" id="g-spd">0 KT</div></div>
+    <div class="g panel"><div class="k">ALTITUDE</div><div class="v" id="g-alt">48 M</div></div>
+    <div class="g panel"><div class="k">HEADING</div><div class="v" id="g-hdg">284&deg;</div></div>
+    <div class="g panel"><div class="k">FUEL</div><div class="v warn" id="g-fuel">30%</div></div>
+    <div class="g panel"><div class="k">ROTOR</div><div class="v" id="g-rotor">100%</div></div>
+    <div class="g panel"><div class="k">WINCH</div><div class="v" id="g-winch">10.5 M</div></div>
+    <div class="g panel"><div class="k">FLOOD</div><div class="v" id="g-flood">+7.9 M</div></div>
+    <div class="g panel"><div class="k">SCORE</div><div class="v" id="g-score">18,000</div></div>
+  </div>
+  <div id="hud-radio" class="panel hidden"></div>
+</div>
+
+<div id="screen-title" class="screen"><div class="card">
+  <h1>NIGHT MEDEVAC</h1>
+  <div class="sub">Searchlight rescue over a flooded city &middot; Callsign MEDEVAC 7 &middot; Radio: FLOOD CONTROL &middot; MARA</div>
+  <h2>THE CITY IS DROWNING</h2>
+  <div class="sub">Five patients wait on five rooftop helipads. The flood rises on a 05:00 clock &mdash; the Ferry Terminal goes under first. Sweep the searchlight to find them, hover steady, winch them aboard, deliver them to St Mary&rsquo;s &mdash; and land the delivery clean. Fuel is a decision, not a bar.</div>
+  <h2>CAMPAIGN &mdash; 5 RESCUE JOBS</h2>
+  <table><tr><th>SITE</th><th>JOB</th><th>MODIFIER</th><th>STATUS</th></tr>
+  <tr><td>RIVERSIDE TOWER</td><td>MOTHER + CHILD</td><td>medical &middot; time-critical</td><td>&#10003; DONE</td></tr>
+  <tr><td>MARKET HALL</td><td>CREW</td><td>industrial &middot; wind + height</td><td>&#9679; NOW</td></tr>
+  <tr><td>FERRY TERMINAL</td><td>FAMILY</td><td>first roof to drown &middot; urgency</td><td>&#9675; NEXT</td></tr>
+  <tr><td>SCHOOL GYM</td><td>PATIENTS</td><td>large group &middot; multiple winches</td><td>&#9675; QUEUED</td></tr>
+  <tr><td>CRANE</td><td>WORKER</td><td>exposed &middot; winch in wind</td><td>&#9675; QUEUED</td></tr></table>
+  <h2>CONTROLS</h2>
+  <div class="keys">W/S collective (climb/descend) &middot; arrows fly &middot; A/D yaw &middot; SPACE winch / deliver &middot; C camera (chase / cockpit / tower) &middot; 1/2 answer the decision &middot; V debrief board &middot; M pilot log &middot; P pause &middot; R restart &middot; mouse drag steers.</div>
+  <h2>SCORING</h2>
+  <div class="keys">FIND +1000 &middot; PATIENT ABOARD +4000 &middot; DELIVER +5000 &middot; CLEAN HOVER +1000 &middot; GRADE A LANDING +1000. A clean rescue with a Grade A landing is 12,000. Stars: 1 per rescue + 1 clean hover + 1 delivered with the flood clock above 60 s &mdash; 3 per rescue, 15 total.</div>
+  <div class="keys" style="margin-top:14px">Press any key to fly. &mdash; MEDEVAC 7</div>
+</div></div>
+
+<div id="screen-board" class="screen"><div class="card">
+  <h1 style="font-size:34px">MEDEVAC 7 &mdash; DEBRIEF BOARD</h1>
+  <div class="sub" id="board-summary">RESCUED 1/5 &middot; SCORE 18,000 &middot; STARS 4/15 &middot; FLIGHT 01:19 &middot; FUEL 30% &middot; AIRFRAME 82%</div>
+  <h2>CAMPAIGN &mdash; 5 SITES</h2>
+  <table id="board-sites"><tr><th>SITE</th><th>JOB</th><th>ROOF</th><th>WATER</th><th>STATUS</th></tr></table>
+  <h2>GRADED LANDING &mdash; ST MARY&rsquo;S</h2>
+  <div class="sub" id="board-landing">GRADE A &middot; HOSPITAL LANDING &middot; ON RAILS x8 &middot; GLIDEPATH 3.0&deg; &middot; FLARE 6 FT &middot; ZONE +2 M &middot; DESCENT 232 FPM</div>
+  <h2>REFITS &mdash; PICK 1 OF 3</h2>
+  <div class="sub" id="board-refits">WIDE SEARCHLIGHT (chosen) &middot; EXTRA FUEL TANKS &middot; HEAVY HOIST (+500 per deliver)</div>
+  <h2>FLIGHT RECORDER</h2>
+  <div class="log" id="board-recorder"></div>
+  <h2>INCIDENT LOG</h2>
+  <div class="log" id="board-incidents"></div>
+  <h2>RADIO &mdash; FLOOD CONTROL &middot; MARA</h2>
+  <div class="log" id="board-radio"></div>
+  <h2>FLOODED-CITY CHART</h2>
+  <div class="log" id="board-chart"></div>
+</div></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
